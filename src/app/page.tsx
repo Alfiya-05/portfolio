@@ -18,7 +18,8 @@ import {
   Music,
   Target,
   X,
-  Download
+  Download,
+  Orbit
 } from 'lucide-react';
 
 // --- Components ---
@@ -36,9 +37,9 @@ const GlowButton = ({
   onClick 
 }: { 
   children: React.ReactNode, 
-  className?: string, 
-  primary?: boolean,
-  onClick?: () => void
+  className?: string,  
+  primary?: boolean, 
+  onClick?: () => void 
 }) => (
   <motion.button
     whileHover={{ scale: 1.05 }}
@@ -58,7 +59,7 @@ const GlowButton = ({
 
 const VideoModal = ({ 
   isOpen, 
-  onClose, 
+  onClose,
   videoSrc 
 }: { 
   isOpen: boolean, 
@@ -117,7 +118,8 @@ interface Project {
   features: string[];
   gradient: string;
   icon: React.ReactNode;
-  videoPath: string;
+  videoPath?: string;
+  demoUrl?: string;
 }
 
 const SkillBadge = ({ name, icon: Icon }: { name: string, icon: React.ComponentType<{ className?: string }> }) => (
@@ -149,7 +151,7 @@ const ProjectCard = ({ project, onPlayVideo }: { project: Project, onPlayVideo: 
         </div>
       </div>
       <div className="p-6 flex-grow">
-        <div className="flex gap-2 mb-3">
+        <div className="flex flex-wrap gap-2 mb-3">
           {project.tags.map((tag: string) => (
             <span key={tag} className="text-[10px] px-2 py-1 rounded bg-[#00E5FF]/10 text-[#00E5FF] font-mono border border-[#00E5FF]/20 uppercase tracking-widest">{tag}</span>
           ))}
@@ -166,15 +168,31 @@ const ProjectCard = ({ project, onPlayVideo }: { project: Project, onPlayVideo: 
         </ul>
       </div>
       <div className="p-6 pt-0 flex gap-3">
-        <div className="flex-1">
-          <GlowButton 
-            primary 
-            className="w-full text-xs py-2 justify-center"
-            onClick={() => onPlayVideo(project.videoPath)}
+        {project.demoUrl ? (
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 block"
           >
-            Live Demo <ExternalLink className="w-3 h-3 ml-1" />
-          </GlowButton>
-        </div>
+            <GlowButton
+              primary
+              className="w-full text-xs py-2 justify-center"
+            >
+              Live Demo <ExternalLink className="w-3 h-3 ml-1" />
+            </GlowButton>
+          </a>
+        ) : (
+          <div className="flex-1">
+            <GlowButton 
+              primary 
+              className="w-full text-xs py-2 justify-center"
+              onClick={() => project.videoPath && onPlayVideo(project.videoPath)}
+            >
+              Live Demo <ExternalLink className="w-3 h-3 ml-1" />
+            </GlowButton>
+          </div>
+        )}
         <a 
           href="https://github.com/Alfiya-05" 
           target="_blank"
@@ -228,6 +246,15 @@ export default function Home() {
       gradient: "from-emerald-500 to-teal-700",
       icon: <Gamepad2 className="w-16 h-16 text-white" />,
       videoPath: "/videos/shooting-range.mp4"
+    },
+    {
+      title: "Lenovo Future Expo – Interactive WebXR Experience",
+      description: "Interactive 3D technology exhibition experience using WebXR, allowing users to explore a virtual Lenovo-inspired exhibition hall through desktop browsers and VR headsets.",
+      tags: ["Three.js", "WebXR", "JavaScript", "Vite"],
+      features: ["Six Interactive Tech Zones", "Meta Quest 3S VR Support", "Holographic Palm Menu", "Desktop & Teleport Controls"],
+      gradient: "from-indigo-500 to-cyan-600",
+      icon: <Orbit className="w-16 h-16 text-white" />,
+      demoUrl: "https://lenovo-future-expo.vercel.app/"
     }
   ];
 
